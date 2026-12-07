@@ -1,0 +1,59 @@
+ackage lab6
+
+class HashCounter(var steps: Long = 0)
+
+class ChainHashTable<T>(
+    private val bucketCount: Int,
+    private val hashFunction: (T) -> Int = { it?.hashCode() ?: 0 }
+) {
+    private val buckets = Array(bucketCount) { ArrayList<T>() }
+
+    init {
+        require(bucketCount > 0)
+    }
+
+    private fun index(value: T): Int {
+        return (hashFunction(value) and Int.MAX_VALUE) % bucketCount
+    }
+
+    fun insert(value: T, counter: HashCounter? = null): Boolean {
+        val chain = buckets[index(value)]
+        for (item in chain) {
+            counter?.steps++
+            if (item == value) return false
+        }
+        chain.add(value)
+        return true
+    }
+
+    fun contains(value: T, counter: HashCounter? = null): Boolean {
+        for (item in buckets[index(value)]) {
+            counter?.steps++
+            if (item == value) return true
+        }
+        return false
+    }
+
+    fun remove(value: T, counter: HashCounter? = null): Boolean {
+        val chain = buckets[index(value)]
+        val iterator = chain.iterator()
+        while (iterator.hasNext()) {
+            counter?.steps++
+            if (iterator.next() == value) {
+                iterator.remove()
+                return true
+            }
+        }
+        return false
+    }
+
+    fun elements(): List<T> = buckets.flatMap { it }
+
+    fun maxChainLength(): Int = buckets.maxOf { it.size }
+
+    fun display(): String {
+        return buckets.mapIndexed { index, chain ->
+            "$index: ${if (chain.isEmpty()) "empty" else chain.joinToString(" -> ")}"
+        }.joinToString("\n")
+    }
+}

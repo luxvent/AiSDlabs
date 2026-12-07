@@ -1,0 +1,59 @@
+ackage lab6
+
+ÿXÿ3(ÿosteps: Longÿy0)
+
+ÿXChainHashTable<T>(
+    ÿ'ÿ4: Int,
+    ÿ'ÿ): (T) -> Intÿy{ it?.hashCode()ÿr0 }
+) {
+    ÿ'bucketsÿyArray(ÿ4) { ÿ;<T>() }
+
+    init {
+        require(ÿ4 > 0)
+    }
+
+    ÿ(index(value: T): Int {
+        ÿT(ÿ)(value) and Int.MAX_VALUE) % ÿ4
+    }
+
+    ÿminsert(value: T, counter: ÿ3?ÿynullÿ8 {
+        ÿnchainÿyÿ?index(value)]
+        ÿhitemÿtchain) {
+            ÿ
+            ÿsitemÿpvalue) ÿTfalse
+        }
+        ÿYadd(value)
+        ÿTtrue
+    }
+
+    ÿmcontains(value: T, counter: ÿ3?ÿynullÿ8 {
+        ÿhitemÿtÿ?index(value)]) {
+            ÿ
+            ÿsitemÿpvalue) ÿTtrue
+        }
+        ÿTfalse
+    }
+
+    ÿmremove(value: T, counter: ÿ3?ÿynullÿ8 {
+        ÿnchainÿyÿ?index(value)]
+        ÿniteratorÿyÿYiterator()
+        ÿUÿ=hasNext()) {
+            ÿ
+            ÿsÿ=next()ÿpvalue) {
+                ÿ=remove()
+                ÿTtrue
+            }
+        }
+        ÿTfalse
+    }
+
+    ÿmelements(): ÿVÿybuckets.flatMap { it }
+
+    ÿmmaxChainLength(): Intÿybuckets.ÿi { it.size }
+
+    ÿmdisplay(): String {
+        ÿTbuckets.mapIndexed { index, chain ->
+            "$index: ${ÿsÿYisEmpty()) "empty" else ÿYÿ*(" -> ")}"
+        }.ÿ*("\n")
+    }
+}
